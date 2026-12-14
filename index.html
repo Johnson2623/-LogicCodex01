@@ -1,0 +1,323 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>程式小森林｜狐狸摘星趣</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#23483e;background:radial-gradient(#dce8dc 1px,transparent 1.3px) 0 0/21px 21px,#f6f9ef;font: bold 16px system-ui,"Microsoft JhengHei",sans-serif}header{background:#fffef8;border-bottom:2px solid #dae6d9}nav,main{max-width:1170px;margin:auto;padding:0 24px}nav,.row,button,.bar{display:flex;align-items:center;gap:10px}nav{height:80px}.logo{font-size:23px;letter-spacing:1px}.push{margin-left:auto}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}button{justify-content:center;border:1.6px solid #d6e4db;background:white;padding:10px 15px;border-radius:15px;min-height:44px;transition:.15s}button:hover:not(:disabled){filter:brightness(.96);transform:translateY(-2px)}button:active:not(:disabled){transform:translateY(2px)}button:disabled{opacity:.48;cursor:default}.gold{color:#96600c;background:#fff1bc;border-radius:30px;padding:7px 14px}.bar{margin:30px 0 20px;gap:15px}.badge{background:#d7f2da;color:#226644;border-radius:12px;padding:8px 13px}h1,h2,p{margin:0}h1{font-size:28px}h2{font-size:20px}small,.muted{color:#60766e;font-size:14px}.layout{display:grid;grid-template-columns:1.46fr 1fr;gap:22px}section,dialog{background:#fffefb;border:2px solid #dce7dc;border-radius:26px;box-shadow:0 5px #dce7dc;overflow:hidden}dialog{overflow:auto}#world{position:relative}svg{display:block;width:100%}.mission{padding:17px 20px;line-height:1.6}.mission button{background:#fff3c4;border-color:#f6dc82;color:#82550c;flex:none}.panel{padding:22px;display:flex;flex-direction:column;gap:17px}.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tile{flex-direction:column;gap:2px;padding:9px 1px;border:2px solid var(--edge);color:var(--ink);background:var(--bg);box-shadow:0 4px var(--edge)}.tile b{font:900 32px/1.1 system-ui}.extra{grid-column:span 2;flex-direction:row;font-size:15px}.tools{border-top:2px dashed #e2ebe2;padding-top:15px}.tools button{padding:6px;border:none;background:none;font-size:14px}#queue{background:#f4f7f1;border:2px dashed #d4e1d4;flex:1;min-height:132px;border-radius:18px;padding:12px;display:flex;flex-wrap:wrap;gap:9px;align-content:flex-start}#queue:empty:before{content:'＋  點上面的指令，排在這裡';margin:auto;align-self:center;color:#667d72;padding:37px 0;font-size:15px}#queue .tile{width:48px;height:49px;font-size:23px;position:relative}sup{position:absolute;font-size:11px;top:0;left:3px}.active{outline:4px solid #fa9e30;opacity:1!important}.actions button{flex:1;height:55px;box-shadow:0 4px #d6e4db}.go{background:#16865c;color:white;border-color:#16865c;box-shadow:0 4px #0b6142!important;font-size:19px}.actions .go{flex:1.6}footer{text-align:center;margin:24px auto;color:#5b7468;font-size:14px}dialog{width:min(450px,94vw);color:inherit;padding:24px;box-shadow:0 10px #0001}dialog::backdrop{background:#103d3666}dialog p{margin:16px 0;line-height:1.8}dialog button{width:100%;margin-top:9px}#fox{transition:transform .34s ease}.shine{animation:shine 1.6s ease-in-out infinite}@keyframes shine{50%{transform:translateY(-5px)}}@media(max-width:850px){.layout{grid-template-columns:1fr}main{max-width:620px;padding:0 12px}nav{padding:0 12px;height:60px;gap:6px}.logo{font-size:17px}.bar{margin:14px 0;gap:7px}h1{font-size:20px}.bar small{display:none}button,.gold,.badge{padding:6px 8px;font-size:14px}.panel{gap:12px;padding:14px}.layout{gap:14px}.mission{padding:10px;font-size:14px}#queue{min-height:80px}#queue:empty:before{padding:14px 0}.tile b{font-size:25px}.tools{padding-top:4px}.pad{gap:7px}h2{font-size:17px}.tile{padding:5px 0}.actions button{height:46px}}
+
+#coach,.learning .bar button,.learning .mission button,.learning nav button,.learning footer{display:none}
+.learning #coach{display:block;position:sticky;top:0;z-index:5;background:#fff5cb;border:2px solid #efc253;border-radius:17px;padding:10px 15px;margin-bottom:14px;box-shadow:0 3px 0 #dca63736}
+#progress{color:#805008;font-size:15px}#tip{line-height:1.6}.focusNext{outline:4px solid #f2a000;outline-offset:2px;scroll-margin:165px 0 18px}
+#learn{background:#176949;color:white}
+@media(max-width:850px){.bar{flex-wrap:wrap}.bar button{margin-left:0}.bar h1{flex:1}.learning .panel{gap:8px}.learning .panel>small{display:none}.learning #queue{min-height:60px}.learning .mission{font-size:13px}#coach button{min-height:36px}#tip{font-size:15px}.learning .bar{margin:6px 0}.learning #coach{margin-bottom:6px}}
+
+@media(max-width:850px){.watching #pad,.watching .panel>div:first-child{display:none}.watching .tools{border:none}.learning #queue .tile{width:36px;height:42px;min-height:42px}}
+</style>
+<header><nav><span id="brand"></span><strong class="logo">程式小森林</strong><span class="push gold" id="score"></span><button onclick="levels()">▦ 關卡</button><button onclick="help()" aria-label="玩法說明">？</button></nav></header>
+<main><style>
+#studio,.inLab .bar,.inLab .layout,.inLab nav button,.inLab footer,.learning #entry,.inLab #entry{display:none}
+.inLab #studio{display:block}#entry{background:#e0f2df;border:1px solid #bbddbf;padding:12px 18px;border-radius:19px;margin-top:18px;flex-wrap:wrap}
+#entry button{font-size:15px}.wrap{flex-wrap:wrap}.studioGrid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}.studioGrid>*{min-width:0}
+#studio section{padding:16px;margin-bottom:16px}#studio .row{gap:7px}#studio button,select{font:bold 15px system-ui;padding:8px 12px;border-radius:12px;color:inherit}#studio .go{color:white}select{background:white;border:1px solid #b5c9c1;max-width:100%}
+#studio .selected{background:#225d50;color:white}
+#studio #scene{padding:0}#scene .row,#note{padding:12px}#note{background:#fff4c9;line-height:1.6}
+#edit{margin:14px 0}.nest{border-left:3px solid #adc9bb;padding-left:10px;margin:7px 0}.block{background:#e3f2fd;padding:6px 9px;border-radius:12px;margin:7px 0}.loop{background:#fff1b9}.branch{background:#efdefe}
+#studio .block button{padding:3px 10px;min-height:36px}.slot{width:100%;border:2px dashed #9bc4af;background:#f6fff8}
+#studio .lit{outline:3px solid #ef8d14;background:#fff1b5;color:#643700}
+#flow{text-align:center;font-size:14px;overflow:auto;max-height:330px;padding:6px}.node{display:inline-block;background:#deedf9;padding:6px 12px;border-radius:8px;margin:4px}.round{border-radius:30px;background:#daf2db}.fork{display:grid;grid-template-columns:1fr 1fr;border:2px solid #dbc4ee;border-radius:16px}.fork>div{padding:6px}.fork>div+div{border-left:2px dashed #dbc4ee}.cycle{border:2px solid #f3cd68;border-radius:16px;padding:5px}.pathOn{background:#d7f4df;border-radius:14px}
+#stageLab{margin:18px 0}#studio #tipLab{margin:10px 0;line-height:1.6}#studio .palette button{flex:1;font-size:19px}#studio .palette{margin:8px 0}#studio .palette button:nth-child(n+5){font-size:14px;white-space:nowrap;background:#fff0bf}
+@media(max-width:850px){.studioGrid{display:flex;flex-direction:column;gap:0}.studioGrid>div{width:100%}#studio section{padding:10px}#entry{padding:9px;gap:6px}#entry strong{width:100%}#entry button,#studio button{padding:6px 8px;font-size:14px}.inLab nav{height:48px}#studio #flow{max-height:145px}#studio .block{padding:5px}.nest{padding-left:6px}}
+</style>
+<div id="entry" class="row"><strong>🌱 學習教室</strong><button class="go" onclick="lab(0,0)">▶ 看示範</button><button onclick="lab(0,4)">猜一猜</button><button onclick="lab(0,5)">找錯誤</button><button onclick="lab(2,6)">積木工坊</button></div>
+<div id="studio">
+<div class="row wrap" id="stageLab"><select id="unit" aria-label="學習主題" onchange="lab(+this.value,mode)"><option value="0">① 順序與轉彎</option><option value="1">② 重複動作</option><option value="2">③ 條件與迴圈</option></select><button class="push" onclick="exitLab()">回闖關</button></div>
+<div id="modes" class="row wrap"></div>
+<p id="tipLab"></p>
+<div class="studioGrid"><div><section id="scene"><div id="mapLab"></div><div id="note" aria-live="polite"></div><div class="row wrap" id="controls"></div></section>
+<section><h2>流程圖 <small id="statusLab"></small></h2><div id="flow"></div></section></div>
+<div><section><h2 id="headingLab"></h2><div id="edit"></div><div id="choices" class="row wrap"></div><div id="resultLab"></div></section></div></div></div>
+<div class="bar"><span class="badge" id="stage"></span><h1 id="title"></h1><small id="topic"></small><button class="push" id="learn" onclick="chooseLesson()">跟著做</button><button onclick="reset()">↻ 回起點</button></div>
+<aside id="coach"><div class="row"><span id="progress"></span><button class="push" onclick="leave()">退出</button></div><p id="tip" aria-live="polite"></p></aside><div class="layout"><section><div id="world"></div><div class="row mission"><p id="msg" aria-live="polite"></p><button class="push" onclick="hint()">💡 提示</button></div></section>
+<section class="panel"><div class="row"><h2>指令積木</h2><small class="push">點一下，加入程式</small></div><div class="pad" id="pad"></div>
+<div class="row tools"><h2>我的程式</h2><small id="count"></small><button class="push" id="undo" onclick="removeAt(-1)">↶ 復原</button><button id="clearBtn" onclick="clearAll()">清空</button></div>
+<div id="queue"></div><small>點積木就能移除，程式會從左到右執行。</small>
+<div class="row actions"><button id="step" onclick="run(false)">▸│ 走一步</button><button class="go" id="play" onclick="run(true)">▶ 開始執行</button></div></section></div>
+<footer><a download="程式小森林.html" href="./index.html">⇩ 下載離線版</a>　 · 　<a href="#" onclick="help();return false">玩法與教學</a></footer></main><dialog id="pop"></dialog>
+<script>
+const $=id=>document.getElementById(id), face='<path fill="#f78a30" stroke="#ae5122" stroke-width="3" stroke-linejoin="round" d="M-31 7 L-30 -32 Q-29 -37 -12 -20 Q0 -24 12 -20 Q29 -37 30 -32 L31 7 Q0 39 -31 7Z"/><path fill="#793c29" d="M-25 -24L-16 -16L-25 -11 M25 -24L16 -16L25 -11"/><path fill="#fff5d9" d="M-30 6 Q-18 -3 0 12 Q18 -3 30 6 Q0 36 -30 6"/><g fill="#442c23"><ellipse cx="-12" cy="-2" rx="3" ry="4"/><ellipse cx="12" cy="-2" rx="3" ry="4"/><ellipse cy="10" rx="5" ry="3"/></g>'
+$('brand').innerHTML='<svg style="width:42px" viewBox="-35 -36 70 64">'+face+'</svg>'
+const data=[
+['第一顆星星',1,2,4,2,[],5,'數一數，星星在右邊幾格？點三次「向右」，再按開始執行。'],
+['花園轉個彎',1,3,4,1,[23,24],6,'先向上走兩格，再往右走。試著說出轉彎的位置。'],
+['石頭迷宮',0,2,6,2,[16,9,18,25],10,'先從第一排石頭下方繞過，再往上繞過第二排。'],
+['長長的小路',0,2,6,2,[],4,'先放「向右」，再放「再做 2 次」。這樣就走了三格，接著再排一組。'],
+['山坡上的星光',0,4,6,1,[21,22,23,24,25,26],6,'向右走六格，再向上走三格。每三格可以用兩塊積木完成。'],
+['遇到石頭怎麼辦',1,3,4,2,[24],4,'向右走一格，再用「右堵就上」繞過石頭，最後向右兩格。'],
+['有路就直走',0,4,4,2,[29,24],6,'連用四次「右堵就上」，看看哪兩次會往上走，再補兩步。'],
+['森林大冒險',0,4,6,1,[30,25,20],6,'把「右堵就上」和「再做 2 次」排成一組，共排三組。']]
+const icons=['↑','↓','←','→','×2','↱'],names=['向上','向下','向左','向右','再做 2 次','右堵就上'],colors=['dcefff 91c4f3 195da3','eae2ff bba5ec 6742ad','ffe6d0 f6b47a a94e16','d7f5e5 84d6ad 136c4a','fff0b5 e6c359 825800','ffdae3 f594ae a22252']
+let n=0,L,q=[],x,y,pc,trace,busy=false,timer,done=[]
+try{done=JSON.parse(localStorage.forestStars||'[]')}catch{}
+function tree(a,b,s,c){return `<g transform="translate(${a} ${b}) scale(${s})"><rect x="-7" y="-40" width="14" height="40" rx="5" fill="#986441"/><path d="M0 -125 Q-10 -122 -35 -75 L-22 -75 L-47 -39 Q-50 -22 0 -24 Q50 -22 47 -39 L22 -75 L35 -75 Q10 -122 0 -125" fill="${c}"/><path d="M-31 -76Q0 -58 31 -76 Q0 -46 -31 -76" fill="#135e4933"/></g>`}
+function board(){
+let art=`<svg viewBox="0 0 700 510" role="img" aria-label="七欄五列的森林地圖"><rect width="700" height="510" fill="#b9e9e5"/><path fill="white" opacity=".85" d="M140 46q0 -22 26 -19q18 -39 49 -2q30 -6 35 21M460 35q5 -15 20 -12q24 -33 43 0q25 -3 26 12"/><path fill="#87ceb0" d="M0 82Q100 -10 230 69Q345 -29 440 64Q560 -12 700 63V200H0"/><rect y="85" width="700" height="425" fill="#91ce70"/>`
+for(let i=0;i<16;i++)art+=tree(i*49,105+(i%3)*8,.55+(i%4)*.09,['#4bad7a','#328965','#69bd73'][i%3])
+for(let i=0;i<5;i++)for(let a of [16,684])art+=tree(a,i*93+160,1.1,i%2?'#267c5a':'#399963')
+for(let i=0;i<35;i++){
+let a=71+i%7*80,b=72+Math.floor(i/7)*80
+art+=`<g transform="translate(${a} ${b})"><rect y="6" width="77" height="77" rx="15" fill="#689f47"/><rect width="77" height="77" rx="15" fill="${i%2?'#d5ee96':'#c6e982'}" stroke="#e6f7ad" stroke-width="2"/><path stroke="#9ed064" stroke-width="3" stroke-linecap="round" d="M${i%3*19+11} 56l-3 -4m8 4l2 -6"/>`
+if(L[5].includes(i))art+='<path fill="#71828a" d="M7 53L15 29L32 17L55 20L70 48L60 60H17Z"/><path fill="#adbcc0" d="M7 53L15 29L32 17L55 20L46 40Z"/>'
+art+='</g>'}
+for(let i=0;i<34;i++)art+=`<g transform="translate(${i*47%700} ${493+i%4*5})"><circle r="15" fill="${i%2?'#51a755':'#69b953'}"/><path stroke="${i%3?'#fffce0':'#ffada1'}" stroke-width="6" stroke-linecap="round" d="M-5 0H5M0 -5V5"/><circle r="3" fill="#ffc43a"/></g>`
+$('world').innerHTML=art+`<g transform="translate(${110+80*L[3]} ${110+80*L[4]})"><g class="shine"><circle r="36" fill="#fffbc488"/><path fill="#ffdb37" stroke="#e99512" stroke-width="4" stroke-linejoin="round" d="M0 -33L10 -12L33 -9L16 7L20 30L0 19L-20 30L-16 7L-33 -9L-10 -12Z"/><path stroke="white" stroke-width="4" stroke-linecap="round" d="M0 -22L-7 -8L-18 -6"/><circle cx="-6" r="2.5"/><circle cx="6" r="2.5"/></g></g><g id="fox"><ellipse cy="26" rx="30" ry="8" fill="#49793255"/><rect x="-17" y="6" width="34" height="24" rx="10" fill="#cb6121"/>${face}</g></svg>`}
+function tile(i,j){return `<button class="tile ${j==null&&i>3?'extra':''}" style="${colors[i].split(' ').map((c,k)=>'--'+['bg','edge','ink'][k]+':#'+c).join(';')}" onclick="${j==null?'add('+i+')':'removeAt('+j+')'}" aria-label="${j==null?'加入':'移除第'+(j+1)+'個'}${names[i]}">${j==null?'<b>'+icons[i]+'</b>'+names[i]:'<sup>'+(j+1)+'</sup>'+icons[i]}</button>`}
+function start(i){$('pop').close();n=i;L=data[n];q=[];$('stage').textContent='第 '+(n+1)+' 關';$('title').textContent=L[0];$('topic').textContent=topic(i);$('pad').innerHTML=icons.map((_,k)=>k<4||k===4&&(n===3||n===4||n===7)||k===5&&n>=5?tile(k):'').join('');board();reset()}
+function topic(i){return i<3?'順序執行':i<5?'重複迴圈':i<7?'條件判斷':'綜合挑戰'}
+function say(s){$('msg').textContent=s}
+function move(){$('fox').style.transform='translate('+(110+x*80)+'px,'+(110+y*80)+'px)'}
+function reset(){clearTimeout(timer);busy=false;x=L[1];y=L[2];pc=0;trace=[];move();$('score').textContent='⭐ '+done.length+' / 8';$('queue').innerHTML=q.map(tile).join('');$('count').textContent=q.length+' / '+L[6];say(n<3?'幫小狐狸走到星星！每個箭頭走一格。':n<5?'「再做 2 次」會把前一個動作多做兩次。':'「右堵就上」：右邊有石頭就往上，否則往右。');buttons()}
+function buttons(){document.querySelectorAll('.panel button').forEach(b=>b.disabled=busy);$('play').disabled=false;$('play').textContent=busy?'Ⅱ 暫停':'▶ 開始執行'}
+function add(i){if(busy)return;if(q.length>=L[6])return say('積木放滿了！點一下不需要的積木就能移除。');if(i===4&&(!q.length||q.at(-1)===4))return say('先放一個移動或判斷指令，再加上重複。');q.push(i);reset()}
+function removeAt(j){if(busy)return;if(j>=0&&q[j+1]===4)q.splice(j,2);else q.splice(j,1);reset()}
+function clearAll(){q=[];reset()}
+function run(auto){
+if(busy){busy=false;clearTimeout(timer);buttons();return say('暫停中。按「走一步」或繼續執行。')}
+if(!q.length)return say('先點一個方向積木，讓狐狸知道往哪裡走。')
+if(!pc){reset();q.forEach((a,j)=>{if(a===4)trace.push([q[j-1],j],[q[j-1],j]);else trace.push([a,j])})}
+busy=auto;buttons();tick()}
+function tick(){
+let [a,j]=trace[pc++],blocked=L[5].includes(y*7+x+1),d=a===5?(blocked?0:3):a,u=x+[0,0,-1,1][d],v=y+[-1,1,0,0][d]
+Array.from($('queue').children).forEach((b,k)=>b.classList.toggle('active',k===j))
+let fail=u<0||u>6||v<0||v>4?'走到地圖邊緣了':L[5].includes(v*7+u)?'前面有石頭':''
+if(fail){pc=0;busy=false;buttons();return say('第 '+(j+1)+' 塊：'+fail+'，換個方向試試！')}
+x=u;y=v;move();say('第 '+pc+' 步　'+(a===5?(blocked?'有石頭，所以':'右邊有路，所以'):'')+names[d])
+if(pc===trace.length){pc=0;busy=false;buttons()
+if(x===L[3]&&y===L[4]){if(lesson>=0){say("成功摘到星星！");timer=setTimeout(graduate,420);return}if(!done.includes(n))done.push(n);try{localStorage.forestStars=JSON.stringify(done)}catch{}$('score').textContent='⭐ '+done.length+' / 8';say('成功摘到星星！');timer=setTimeout(win,390)}
+else say($('msg').textContent+'。到星星至少還要走 '+(Math.abs(x-L[3])+Math.abs(y-L[4]))+' 格，調整看看！')}
+else if(busy)timer=setTimeout(tick,640)}
+function show(t,s,buttons=''){clearTimeout(timer);if(busy)run(false);$('pop').innerHTML='<h2>'+t+'</h2><p>'+s+'</p>'+buttons+'<button onclick="$(\'pop\').close()">回到遊戲</button>';$('pop').showModal()}
+function win(){show('⭐ '+(done.length===8?'八顆星星集滿了！':'摘星成功！'),'你用了 '+q.length+' 塊積木，走了 '+trace.length+' 步。<br>'+(n<3?'想一想，換掉兩個步驟，路線會怎麼變？':n<5?'重複指令可以用更少的積木走完相同的路。':'每次遇到判斷指令，狐狸都會重新看一次右邊。'),'<button class="go" onclick="start('+(done.length===8?0:data.findIndex((_,i)=>!done.includes(i)))+')">'+(done.length===8?'再玩一次':'挑戰未完成的關卡 →')+'</button>')}
+function levels(){show('森林關卡','選一關開始，會清除目前的積木。',data.map((l,i)=>'<button onclick="start('+i+')">'+(done.includes(i)?'⭐':'○')+' '+(i+1)+'　'+l[0]+' · '+topic(i)+'</button>').join(''))}
+function hint(){show('💡 想一想',L[7])}
+function help(){show('一起幫狐狸摘星星！','① 數一數路線，避開灰色石頭。<br>② 點指令排出程式，箭頭代表畫面上的方向。點錯了就點那塊移除，跟著它的重複積木也會一起移除。<br>③ 猜猜會停在哪裡，再按「走一步」看橘框，或一次執行全部。最後停在星星上就過關！<br>④ 回起點會保留程式，方便修改。<br><br>陪孩子玩時，可以問：「從哪一步開始和你想的不一樣？」')}
+const lessons=[
+[0,'排隊走三步','積木從左到右排好，狐狸就照順序走。',[
+[3,'星星在右邊。點「向右」，放入第一塊積木。'],
+[2,'一起練習改錯。先故意點一次「向左」。'],
+['undo','第二塊方向反了！點「復原」，拿掉最後一塊。'],
+[3,'改成「向右」，現在兩個箭頭都朝右了。'],
+[3,'還差一格。再點一次「向右」。'],
+['step','按「走一步」，看看橘框停在哪塊積木。'],
+['play','狐狸走了一格。按「開始執行」，走完剩下兩格。']]],
+[3,'讓動作重複','先走一次，再走兩次，共走三格。兩組就走了六格！',[
+[3,'要走六格，卻只能放四塊。先點「向右」。'],
+[4,'點「再做 2 次」，讓狐狸多走兩格。'],
+[3,'第一組能走三格。再點「向右」，開始第二組。'],
+[4,'再點「再做 2 次」，完成第二組。'],
+['step','按「走一步」，先看第一個箭頭。'],
+['step','再走一步，橘框會移到重複積木。'],
+['step','再走一步。注意橘框還在同一塊，狐狸又動了！'],
+['play','已經走了一半。按「開始執行」，看第二組走幾格。']]],
+[6,'小狐狸會選路','同一塊積木每次都會看右邊。有石頭就向上，有路就向右。',[
+[5,'右邊有石頭。點「右堵就上」，讓狐狸自己看路。'],
+[5,'上去之後還要看路。再放一塊「右堵就上」。'],
+[5,'點第三次「右堵就上」，讓狐狸再看一次。'],
+[5,'前面還有一顆石頭。放第四塊「右堵就上」。'],
+[3,'繞過兩顆石頭後，往右走。點「向右」。'],
+[3,'再點一次「向右」，就排好了。'],
+['step','猜猜第一步往哪走？按「走一步」看看。'],
+['step','有石頭，所以往上了。現在右邊有路，再走一步。'],
+['step','同樣的指令，這次卻往右！再走一步看看。'],
+['step','又遇到石頭了。按「走一步」檢查你的猜想。'],
+['play','成功繞過石頭！按「開始執行」走完最後兩格。']]]
+]
+let lesson=-1,index=0,backup,target
+function chooseLesson(){
+show('🦊 跟著做','選一個範例，跟著金色外框操作。隨時可以退出，原來的積木會保留。',lessons.map((l,i)=>'<button onclick="teach('+i+')">範例 '+(i+1)+'　'+l[1]+'　›</button>').join(''))
+}
+function teach(i){
+if(lesson<0)backup=[n,q.slice()]
+lesson=i;index=0;start(lessons[i][0]);document.body.classList.add('learning');coach()
+}
+function leave(practice=false){guided=false;
+const level=lessons[lesson][0]
+lesson=-1;document.body.classList.remove('learning');coach()
+start(practice?level:backup[0]);if(!practice){q=backup[1];reset()}
+}
+function coach(){
+document.body.classList.remove("watching");target?.classList.remove('focusNext');target=null
+if(lesson<0)return
+const [,name,,steps]=lessons[lesson],item=steps[index]
+$('progress').textContent='範例 '+(lesson+1)+' · '+name+'　'+Math.min(index+1,steps.length)+' / '+steps.length
+$('tip').textContent=item?item[1]:'看！狐狸正在照你的程式走。'
+if(!item||["step","play"].includes(item[0])){document.body.classList.add("watching");$("coach").scrollIntoView({block:"start"})}if(!item)return
+target=typeof item[0]==='number'?document.querySelector('#pad button[onclick="add('+item[0]+')"]'):$(item[0])
+target.classList.add('focusNext')
+target.focus({preventScroll:true})
+target.scrollIntoView({block:'nearest'})
+}
+document.addEventListener('click',e=>{
+if(lesson<0||!e.target.closest('.panel'))return
+if(!target||!target.contains(e.target)){
+e.preventDefault();e.stopPropagation()
+if(target)$('tip').textContent='找找金框！'+lessons[lesson][3][index][1]
+return
+}
+index++
+},true)
+document.querySelector('.panel').addEventListener('click',()=>{if(lesson>=0)coach()})
+function graduate(){if(guided){$('pop').innerHTML='<h2>跟著做完成！</h2><p>接下來沒有金框，換你來選方向。</p>'+btn('補一補 →','leave();lab(unit,2)','go')+btn('再練一次','teach(unit)')+btn('回闖關','leave()');$('pop').showModal();return}
+$('pop').innerHTML='<h2>🌟 '+lessons[lesson][1]+'完成！</h2><p>'+lessons[lesson][2]+'</p>'+(lesson<2?'<button class="go" onclick="teach(lesson+1)">下一個範例 →</button>':'')+'<button onclick="teach(lesson)">再跟著做一次</button><button onclick="leave(true)">自己挑戰這一關</button><button onclick="leave()">回原來的關卡</button>'
+$('pop').showModal()
+}
+$('pop').addEventListener('cancel',e=>{if(lesson>=0){e.preventDefault();leave()}})
+
+const tabs=['1 看示範','2 跟著做','3 補一補','4 自己做','猜一猜','找錯誤','積木工坊']
+const repeat=(times,a)=>({times,a}),branch=(dir,a,b)=>({dir,a,b})
+const examples=()=>[[3,3,0,0,3],[repeat(3,[3,3])],[repeat(6,[branch(3,[0],[3])])]]
+const cards=[
+['先往右走兩格，再向上轉彎，最後往右摘星。','哪個方向可以讓狐狸往上轉彎？','狐狸走完會往上幾格？',2,'向上箭頭有兩個，每個走一格。'],
+['每圈走兩格。看看同一組箭頭怎麼走完六格。','每圈需要兩個相同的箭頭。','三圈一共走幾格？',6,'每圈走兩格，三圈就是 2 ＋ 2 ＋ 2。'],
+['每圈先看右邊。有石頭就往上，沒石頭就往右。','右邊遇到石頭時，要走哪個方向？','六圈中有幾次會往上？',2,'在第一圈和第四圈，右邊都有石頭。']]
+let unit,mode,program,prior,events=[],cursor=0,clock,running=false,locked=false,guess,refs,lists,historyLab=[],guided=false,finished=false
+const btn=(label,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+label+'</button>'
+function stopLab(){clearTimeout(clock);running=false}
+function exitLab(){
+stopLab();document.body.classList.remove('inLab');start(prior.n);q=prior.q;reset();prior=null;guided=false
+}
+function lab(i,m){
+stopLab();if(!prior)prior={n,q:q.slice()}
+clearTimeout(timer);busy=false;unit=i;mode=m;guess=null;historyLab=[];finished=false
+if(m===1){
+exitLab();guided=true;teach(i);return
+}
+document.body.classList.add('inLab');$('unit').value=i
+$('modes').innerHTML=tabs.map((s,j)=>btn(s,'lab(unit,'+j+')',m===j?'selected':'')).join('')
+L=data[(m===3?[2,4,7]:[1,3,6])[i]]
+if(i===0&&m!==3)L=[...L.slice(0,5),[16,25],...L.slice(6)]
+program=examples()[i]
+if(m===3||m===6)program=[]
+if(m===2||m===5){let wrong=m===2?-1:[1,2,1][i];if(!i)program[2]=wrong;else if(i===1)program[0].a[1]=wrong;else program[0].a[0].a[0]=wrong}
+$('tipLab').textContent=[cards[i][0],'',cards[i][1],['自己規劃路線，繞過石頭到星星。','用重複積木到達星星，記得繞過石牆。','把判斷放進迴圈，讓狐狸自己找路。'][i],cards[i][2],'有一支箭頭放錯了！先看狐狸試走，再點箭頭換方向。','點「＋」選積木。可以在重複裡放判斷，也能在兩條路裡放不同動作。'][m]
+$('headingLab').textContent=['示範程式','','補上問號','我的程式','先讀程式，再預測','程式小偵探','我的程式'][m]
+board();$('mapLab').replaceChildren($('world').firstElementChild)
+rewindLab()
+if(m===0||m===5){clock=setTimeout(()=>{running=false;playLab(true)},850);running=true;controlsLab()}
+}
+function controlsLab(){
+$('controls').innerHTML=btn('↻ 重來','rewindLab()')+(mode===4&&guess===null?'':btn('走一步','playLab(false)')+btn(running?'Ⅱ 暫停':'▶ 執行','playLab(true)','go'))+(finished?btn(mode===0?'跟著做 →':mode===2?'自己做 →':'下一題 →','nextLab()','selected'):'')
+}
+function nextLab(){if(mode===0||mode===2)lab(unit,mode+1);else lab((unit+1)%3,mode===3?0:mode)}
+function rewindLab(){
+stopLab();cursor=0;events=[];finished=false;x=L[1];y=L[2];move()
+$('resultLab').innerHTML='';$('note').textContent=mode===4&&guess===null?'先選答案，再看狐狸驗證。':mode===0?cards[unit][0]:'從小狐狸的位置出發，最後停在星星上。'
+$('statusLab').textContent='・由上往下讀';renderLab();controlsLab()
+}
+function renderLab(){
+refs=[];lists=[]
+const can=mode===3||mode===6
+function walk(arr,depth){
+let list=lists.push(arr)-1,html='',flow=''
+arr.forEach((v,j)=>{
+let id=refs.push({arr,j,v,depth})-1,obj=typeof v==='object',loop=obj&&v.times
+let label=obj?(loop?'重複 '+v.times+' 次':'如果'+names[v.dir].slice(1)+'方有石頭'):v===-1?'？ 選方向':icons[v]+' '+names[v]
+let editable=can||(!obj&&(mode===5||mode===2&& (unit===0?j===2:unit===1?depth===1&&j===1:arr===program[0].a[0].a)))
+html+='<div class="block '+(obj?loop?'loop':'branch':'')+'"><div id="e'+id+'" class="row wrap">'+(editable?btn(label+' ▾','pick('+id+')'):label)+(can?btn('×','changeLab('+id+',null)','push'):'')+'</div>'
+flow+='<div>↓</div><div class="node" id="f'+id+'">'+(obj&&!loop?'◇ '+label.slice(2)+'？':label)+'</div>'
+if(obj){
+let a=walk(v.a,depth+1)
+html+='<div class="nest">'+(loop?'每一圈':'是')+a.html+'</div>'
+if(loop)flow+='<div class="cycle">'+a.flow+'<div>↶ 下一圈</div></div>完成後 ↓'
+else{
+let b=walk(v.b,depth+1)
+html+='<div class="nest">否，否則'+b.html+'</div>'
+flow+='<div class="fork"><div id="yes'+id+'">是'+a.flow+'</div><div id="no'+id+'">否'+b.flow+'</div></div>'
+}}
+html+='</div>'
+})
+if(can)html+=btn('＋ '+(depth?'加入這一段':'加入積木'),'pick(-1,'+list+','+depth+')','slot')
+return {html,flow}
+}
+let out=walk(program,0)
+$('edit').innerHTML=out.html+(can?'<div class="row wrap">'+btn('↶ 復原','undoLab()')+btn('清空','saveLab();program=[];rewindLab()')+'</div>':'')
+$('flow').innerHTML='<span class="node round">開始</span>'+out.flow+'<div>↓</div><span id="endLab" class="node round">結束</span>'
+$('choices').innerHTML=mode===4?[1,2,3,4,6].map(k=>btn(k+(unit===1?' 格':' 次'),'predict('+k+')',guess===k?'selected':'')).join(''):mode===0?btn('換我跟著做 →','lab(unit,1)'):mode===6?btn('載入本課範例','saveLab();program=examples()[unit];rewindLab()'):''
+}
+function predict(k){guess=k;rewindLab();playLab(true)}
+function saveLab(){historyLab.push(structuredClone(program))}
+function undoLab(){if(historyLab.length){program=historyLab.pop();rewindLab()}}
+function pick(id,list,depth){
+stopLab();controlsLab()
+let r=refs[id],v=r?.v
+if(!r&&refs.length>=24){$('note').textContent='最多 24 塊，試著用重複縮短程式。';return}
+let h='<h2>選擇積木</h2><p>方向</p><div class="row wrap">'
+if(typeof v!=='object')h+=names.slice(0,4).map((s,k)=>btn(icons[k]+s,'changeLab('+id+','+k+','+list+')')).join('')
+h+='</div>'
+if((!r&&depth<3)||typeof v==='object'){
+if(!r||v.times)h+='<p>重複幾次？</p><div class="row wrap">'+[2,3,4,5,6,7,8,9].map(k=>btn(k+' 次','changeLab('+id+',repeat('+k+',[]),'+list+')')).join('')+'</div>'
+if(!r||!v.times)h+='<p>如果哪邊有石頭？</p><div class="row wrap">'+names.slice(0,4).map((s,k)=>btn(icons[k]+s.slice(1)+'方','changeLab('+id+',branch('+k+',[],[]),'+list+')')).join('')+'</div>'
+}
+$('pop').innerHTML=h+btn('取消','$(\'pop\').close()');$('pop').showModal()
+}
+function changeLab(id,value,list){
+$('pop').close();saveLab()
+if(id<0)lists[list].push(value)
+else{let {arr,j,v}=refs[id];if(value===null)arr.splice(j,1);else if(typeof v==='object')Object.assign(v,value.times?{times:value.times}:{dir:value.dir});else arr[j]=value}
+rewindLab()
+}
+function compileLab(){
+let X=L[1],Y=L[2],steps=0,log=[],halt=false
+const dest=d=>[X+[0,0,-1,1][d],Y+[-1,1,0,0][d]]
+function emit(id,text,path,fail=false){
+if(log.length>=180)throw Error('步驟超過 180 次，請減少重複次數。')
+log.push({id,text,path,X,Y,steps,fail})
+}
+function visit(arr,path=[]){
+for(let j=0;j<arr.length&&!halt;j++){
+let v=arr[j],id=refs.findIndex(r=>r.arr===arr&&r.j===j)
+if(v.times){
+if(!v.a.length)throw Error('重複裡還沒有動作。點「加入這一段」試試。')
+for(let k=1;k<=v.times&&!halt;k++){emit(id,'第 '+k+' / '+v.times+' 圈',path);visit(v.a,[...path,['f'+id,k+'/'+v.times]])}
+}else if(typeof v==='object'){
+let [a,b]=dest(v.dir),yes=a>=0&&a<7&&b>=0&&b<5&&L[5].includes(b*7+a)
+emit(id,names[v.dir].slice(1)+'方'+(yes?'有石頭，走「是」。':'沒有石頭，走「否」。'),[...path,[(yes?'yes':'no')+id,'']])
+visit(yes?v.a:v.b,[...path,[(yes?'yes':'no')+id,'']])
+}else{
+if(v<0)throw Error('先點問號，補上缺少的方向。')
+let [a,b]=dest(v),error=a<0||a>6||b<0||b>4?'超出地圖':L[5].includes(b*7+a)?'碰到石頭':''
+if(!error){X=a;Y=b;steps++}else halt=true
+emit(id,names[v]+(error?'會'+error+'。':'走一格。'),path,halt)
+}
+}}
+visit(program);return log
+}
+function playLab(auto){
+if(running){stopLab();controlsLab();if(auto)return}
+if(!cursor||cursor===events.length){
+rewindLab()
+if(!program.length){$('note').textContent='點「＋ 加入積木」開始排程式。';return}
+try{events=compileLab()}catch(e){$('note').textContent=e.message;return}
+}
+running=auto;controlsLab();advanceLab()
+}
+function advanceLab(){
+let e=events[cursor++];x=e.X;y=e.Y;move()
+document.querySelectorAll('#studio .lit,#studio .pathOn').forEach(el=>el.classList.remove('lit','pathOn'))
+for(let [key] of e.path)$(key).classList.add('pathOn')
+$('f'+e.id).classList.add('lit');$('e'+e.id).classList.add('lit')
+let f=$('flow'),r=$('f'+e.id).getBoundingClientRect()
+f.scrollTop+=r.top-f.getBoundingClientRect().top-f.clientHeight/2+18
+$('statusLab').textContent='・已走 '+e.steps+' 格'
+$('note').textContent=e.path.map(p=>p[1]?'第 '+p[1]+' 圈　':'').join('')+e.text
+if(cursor<events.length){if(running)clock=setTimeout(advanceLab,mode===0?1150:820);return}
+stopLab()
+let ok=!e.fail&&x===L[3]&&y===L[4]
+if(mode===3&&unit>0&&(!refs.some(r=>r.v.times)||unit===2&&!refs.some(r=>typeof r.v==='object'&&!r.v.times))){ok=false;$('note').textContent+=' 記得用本課的積木。'}
+if(mode===4){ok=guess===cards[unit][3];$('note').textContent=ok?'猜對了！'+cards[unit][4]:'你猜了 '+guess+'。'+cards[unit][4]+' 再選一次試試。'}
+else $('note').textContent+=ok?' ⭐ 摘到星星了！':mode===5?' 找出走錯的箭頭，點它換方向。':' 看看哪一步要調整。'
+finished=ok;controlsLab()
+if(ok)$('resultLab').innerHTML='<p style="margin:12px 0">✓ '+(mode===4?'預測成功':'任務完成')+'</p>'+btn(mode===0?'跟著做 →':mode===2?'自己做 →':'下一題 →','nextLab()','go')
+}
+
+if(location.protocol==='file:')document.querySelector('footer').innerHTML='離線版　 · 　點右上角「？」看玩法'
+start(0)
+if(location.hash==='#lab')lab(0,0)
+if(location.hash==='#guide')chooseLesson()
+</script></html>
